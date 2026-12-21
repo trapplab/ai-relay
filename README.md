@@ -46,10 +46,11 @@ OpenAI integration. Existing OpenAI entries are not migrated.
 
 Each AI Relay release is built from one Home Assistant Core release. Its
 version tells you which one: `2026.9.3` contains the integration from Core
-2026.9.3, and `2026.9.3-1` is a fix on top of it. The integration pins the
-same `openai` package version as that Core release. Install the AI Relay
-release that matches your Home Assistant version, or dependency conflicts can
-occur.
+2026.9.3, and `2026.9.3-1` is a fix on top of it. The integration requires at
+least the `openai` package version of that Core release, so newer versions
+installed by later Home Assistant updates do not conflict. Install the AI Relay
+release that matches your Home Assistant version: an older Home Assistant can
+lack APIs that the integration uses.
 
 ## Configuration
 
