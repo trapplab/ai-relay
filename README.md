@@ -129,6 +129,7 @@ debug logging for AI Relay.
 | OpenAI       |      —       |       —        |       —        |           |
 | Kilo Gateway |      ✅      |       ❌       |       ❌       | [@trapplab](https://github.com/trapplab) |
 | Mistral      |      —       |       ✅       |       ⚠️       | [@trapplab](https://github.com/trapplab) |
+| Hetzner AI Inference |      ✅      |       ❌       |       ❌       | [@MariaMerkel](https://github.com/MariaMerkel) ([#3](https://github.com/trapplab/ai-relay/issues/3)) |
 
 * ✅ works
 * ⚠️ endpoint is not fully OpenAI-compatible: It needs a proxy such as [LiteLLM](https://docs.litellm.ai/) that translates the requests
