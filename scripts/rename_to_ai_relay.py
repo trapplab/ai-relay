@@ -40,6 +40,8 @@ TEXT_REPLACEMENTS: list[tuple[str, str]] = [
 
 DEFAULT_NAME_RE = re.compile(r'^(DEFAULT_\w*NAME = ")OpenAI\b', re.MULTILINE)
 REFERENCE_RE = re.compile(r"\[%key:([^%]+)%\]")
+# An exact pin such as "openai==3.26.0", optionally with extras.
+EXACT_PIN_RE = re.compile(r"^([A-Za-z0-9][A-Za-z0-9._-]*(?:\[[^\]]*\])?)==(?!=)")
 
 
 class RenameError(Exception):
@@ -74,6 +76,13 @@ def transform_manifest(text: str, tag: str) -> str:
             "version": tag,
         }
     )
+    # Core pins exact versions. A custom component must coexist with whatever
+    # later Core releases install, so require the pinned version as a minimum.
+    if "requirements" in manifest:
+        manifest["requirements"] = [
+            EXACT_PIN_RE.sub(r"\1>=", requirement)
+            for requirement in manifest["requirements"]
+        ]
     # hassfest wants domain and name first, the rest sorted.
     head = {key: manifest.pop(key) for key in ("domain", "name")}
     ordered = head | dict(sorted(manifest.items()))
