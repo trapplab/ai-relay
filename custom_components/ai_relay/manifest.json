@@ -25,7 +25,7 @@
   "issue_tracker": "https://github.com/trapplab/ai-relay/issues",
   "quality_scale": "bronze",
   "requirements": [
-    "openai==3.26.0"
+    "openai>=3.26.0"
   ],
-  "version": "2026.12.3"
+  "version": "2026.12.4"
 }
